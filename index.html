@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Prompt:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Prompt', sans-serif;
+  background: #fafafa;
+  color: #333;
+  text-align: center;
+}
+
+section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5em;
+  margin-bottom: 10px;
+}
+
+p {
+  font-size: 1.1em;
+  max-width: 600px;
+  line-height: 1.8;
+}
+
+button {
+  margin-top: 30px;
+  padding: 12px 30px;
+  font-size: 1em;
+  border: none;
+  background: #333;
+  color: white;
+  cursor: pointer;
+  border-radius: 30px;
+}
+
+button:hover {
+  background: #555;
+}
+
+#typing {
+  border-right: 2px solid #333;
+  padding-right: 5px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 5s infinite ease-in;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- เพลง (เปลี่ยนลิงก์ได้) -->
+<audio id="bgm" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/10/26/audio_8f2f9c87c7.mp3" type="audio/mpeg">
+</audio>
+
+<section>
+  <h1>Happy New Year 🎆</h1>
+  <p>For the most special girl in my life</p>
+  <button onclick="start()">Click for Surprise</button>
+</section>
+
+<section>
+  <h1>Dear You 🤍</h1>
+  <p id="typing"></p>
+</section>
+
+<section>
+  <h1>2026 & Forever</h1>
+  <p>
+    ขอบคุณที่เข้ามาเป็นความสุขของเค้า  
+    Thank you for being my safe place.  
+    Let’s grow old together 🤍
+  </p>
+  <button onclick="love()">Be my forever?</button>
+</section>
+
+<script>
+const text = `
+ปีนี้อาจไม่ได้สมบูรณ์แบบ  
+แต่การมีเธออยู่ข้าง ๆ  
+ทำให้ทุกวันมีความหมาย  
+
+Happy New Year my love ❤️  
+I promise to love you more every single day.
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 60);
+  }
+}
+
+function start() {
+  document.getElementById("bgm").play();
+  window.scrollBy(0, window.innerHeight);
+  setTimeout(typeWriter, 500);
+}
+
+function love() {
+  for (let i = 0; i < 30; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+}
+</script>
+
+</body>
+</html>
